@@ -1,0 +1,6 @@
+.skeleton-pulse {
+  background: var(--border-light);
+  animation: pulse 1.5s infinite ease-in-out;
+  display: inline-block;
+  vertical-align: middle;
+}

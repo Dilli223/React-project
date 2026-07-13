@@ -1,0 +1,70 @@
+.toast-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  max-width: 400px;
+  min-width: 300px;
+}
+
+.toast-icon {
+  flex-shrink: 0;
+}
+
+.success-icon {
+  color: var(--success);
+}
+
+.warning-icon {
+  color: var(--warning);
+}
+
+.error-icon {
+  color: var(--danger);
+}
+
+.toast-message {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  flex-grow: 1;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 4px;
+  transition: all var(--transition-fast);
+}
+
+.toast-close:hover {
+  background: var(--border-light);
+  color: var(--text-primary);
+}
+
+/* Toast types theme borders */
+.toast-banner.success {
+  border-left: 4px solid var(--success);
+}
+
+.toast-banner.warning {
+  border-left: 4px solid var(--warning);
+}
+
+.toast-banner.error {
+  border-left: 4px solid var(--danger);
+}
