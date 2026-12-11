@@ -1,0 +1,56 @@
+
+services:
+
+  # MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: mysql-container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: mydatabase
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Flask Backend
+  backend:
+    build: ./backend
+    container_name: flask-container
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: mydatabase
+      DB_USER: root
+      DB_PASSWORD: root123
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # React Frontend
+  frontend:
+    build: ./frontend
+    container_name: react-container
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      BACKEND_URL: http://backend:5000
+      CHOKIDAR_USEPOLLING: "true"
+    depends_on:
+      - backend
+
+# Persistent MySQL storage
+volumes:
+  mysql_data:
